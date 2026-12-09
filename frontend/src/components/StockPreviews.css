@@ -1,0 +1,23 @@
+td, th {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100vw;
+    margin-top: 65px;
+}
+
+tbody tr {
+    cursor: pointer;
+}
+
+tr:nth-child(even) {
+    background-color: rgb(231, 231, 231);
+}
+
+tbody tr:hover {
+    background-color: aliceblue;
+}

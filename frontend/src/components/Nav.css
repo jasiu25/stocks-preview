@@ -1,0 +1,30 @@
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    background-color: gainsboro;
+    position: absolute;
+    top: 0;
+}
+
+nav button {
+    margin: 12px;
+    border: 2px solid black;
+    border-radius: 24px;
+    background-color: gainsboro;
+    font-size: 16px;
+    padding: 8px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background-color: black;
+    color: gainsboro;
+}
+
+nav h1 {
+    margin: 12px;
+    cursor: pointer;
+}
