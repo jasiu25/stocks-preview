@@ -51,7 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  stockAccount: 'stockAccount',
+  items: 'items',
   categories: 'categories'
 } as const
 
@@ -71,14 +71,14 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const StockAccountScalarFieldEnum = {
+export const ItemsScalarFieldEnum = {
   id: 'id',
   name: 'name',
   quantity: 'quantity',
   categoryId: 'categoryId'
 } as const
 
-export type StockAccountScalarFieldEnum = (typeof StockAccountScalarFieldEnum)[keyof typeof StockAccountScalarFieldEnum]
+export type ItemsScalarFieldEnum = (typeof ItemsScalarFieldEnum)[keyof typeof ItemsScalarFieldEnum]
 
 
 export const CategoriesScalarFieldEnum = {

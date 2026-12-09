@@ -6,7 +6,7 @@ const itemsRouter = Express.Router();
 
 itemsRouter.get('/', async (req, res, next) => {
     try {
-        const items = await prisma.stockAccount.findMany({
+        const items = await prisma.items.findMany({
             include: { category: true }
         });
         res.json(items);
@@ -18,7 +18,7 @@ itemsRouter.get('/', async (req, res, next) => {
 itemsRouter.get('/:id', async (req, res, next) => {
     try {
         const { id } = req.params;
-        const item = await prisma.stockAccount.findUnique({
+        const item = await prisma.items.findUnique({
             where: { id: parseInt(id) },
             include: { category: true }
         })
@@ -34,7 +34,7 @@ itemsRouter.get('/:id', async (req, res, next) => {
 itemsRouter.post('/', async (req, res, next) => {
     try {
         const { name, quantity, categoryId } = req.body;
-        const response = await prisma.stockAccount.create({
+        const response = await prisma.items.create({
             data: { name, quantity, categoryId },
             select: { id: true },
         });
@@ -47,7 +47,7 @@ itemsRouter.post('/', async (req, res, next) => {
 itemsRouter.delete(`/:id`, async (req, res, next) => {
     try {
         const { id } = req.params;
-        await prisma.stockAccount.delete({
+        await prisma.items.delete({
             where: { id: parseInt(id) },
         });
         res.sendStatus(204);
@@ -59,7 +59,7 @@ itemsRouter.delete(`/:id`, async (req, res, next) => {
 itemsRouter.patch('/', async (req, res, next) => {
     try {
         const { id, name, quantity, categoryId } = req.body;
-        await prisma.stockAccount.update({
+        await prisma.items.update({
             where: { id: parseInt(id) },
             data: { name, quantity, categoryId },
         });

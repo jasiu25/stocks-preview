@@ -12,16 +12,16 @@ datasource db {
   provider = "postgresql"
 }
 
-model stockAccount {
+model items {
   id  Int @id @default(autoincrement())
   name  String
   quantity Int
-  categoryId Int @unique
+  categoryId Int
   category categories? @relation(fields: [categoryId], references: [id])
 }
 
 model categories {
   id Int @id @default(autoincrement())
   name  String
-  stock stockAccount[]
+  stock items[]
 }

@@ -8,6 +8,6 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/stockAccount.js'
+export type * from './models/items.js'
 export type * from './models/categories.js'
 export type * from './commonInputTypes.js'

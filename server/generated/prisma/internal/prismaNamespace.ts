@@ -397,7 +397,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  stockAccount: 'stockAccount',
+  items: 'items',
   categories: 'categories'
 } as const
 
@@ -414,81 +414,81 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "stockAccount" | "categories"
+    modelProps: "items" | "categories"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
-    stockAccount: {
-      payload: Prisma.$stockAccountPayload<ExtArgs>
-      fields: Prisma.stockAccountFieldRefs
+    items: {
+      payload: Prisma.$itemsPayload<ExtArgs>
+      fields: Prisma.itemsFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.stockAccountFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload> | null
+          args: Prisma.itemsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.stockAccountFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>
+          args: Prisma.itemsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>
         }
         findFirst: {
-          args: Prisma.stockAccountFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload> | null
+          args: Prisma.itemsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.stockAccountFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>
+          args: Prisma.itemsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>
         }
         findMany: {
-          args: Prisma.stockAccountFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>[]
+          args: Prisma.itemsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>[]
         }
         create: {
-          args: Prisma.stockAccountCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>
+          args: Prisma.itemsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>
         }
         createMany: {
-          args: Prisma.stockAccountCreateManyArgs<ExtArgs>
+          args: Prisma.itemsCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.stockAccountCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>[]
+          args: Prisma.itemsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>[]
         }
         delete: {
-          args: Prisma.stockAccountDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>
+          args: Prisma.itemsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>
         }
         update: {
-          args: Prisma.stockAccountUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>
+          args: Prisma.itemsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>
         }
         deleteMany: {
-          args: Prisma.stockAccountDeleteManyArgs<ExtArgs>
+          args: Prisma.itemsDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.stockAccountUpdateManyArgs<ExtArgs>
+          args: Prisma.itemsUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.stockAccountUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>[]
+          args: Prisma.itemsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>[]
         }
         upsert: {
-          args: Prisma.stockAccountUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$stockAccountPayload>
+          args: Prisma.itemsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$itemsPayload>
         }
         aggregate: {
-          args: Prisma.StockAccountAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateStockAccount>
+          args: Prisma.ItemsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateItems>
         }
         groupBy: {
-          args: Prisma.stockAccountGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StockAccountGroupByOutputType>[]
+          args: Prisma.itemsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ItemsGroupByOutputType>[]
         }
         count: {
-          args: Prisma.stockAccountCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StockAccountCountAggregateOutputType> | number
+          args: Prisma.itemsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ItemsCountAggregateOutputType> | number
         }
       }
     }
@@ -605,14 +605,14 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const StockAccountScalarFieldEnum = {
+export const ItemsScalarFieldEnum = {
   id: 'id',
   name: 'name',
   quantity: 'quantity',
   categoryId: 'categoryId'
 } as const
 
-export type StockAccountScalarFieldEnum = (typeof StockAccountScalarFieldEnum)[keyof typeof StockAccountScalarFieldEnum]
+export type ItemsScalarFieldEnum = (typeof ItemsScalarFieldEnum)[keyof typeof ItemsScalarFieldEnum]
 
 
 export const CategoriesScalarFieldEnum = {
@@ -837,7 +837,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
-  stockAccount?: Prisma.stockAccountOmit
+  items?: Prisma.itemsOmit
   categories?: Prisma.categoriesOmit
 }
 
