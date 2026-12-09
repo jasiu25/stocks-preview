@@ -31,8 +31,8 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more StockAccounts
- * const stockAccounts = await prisma.stockAccount.findMany()
+ * // Fetch zero or more Items
+ * const items = await prisma.items.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,10 +42,10 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
- * Model stockAccount
+ * Model items
  * 
  */
-export type stockAccount = Prisma.stockAccountModel
+export type items = Prisma.itemsModel
 /**
  * Model categories
  * 

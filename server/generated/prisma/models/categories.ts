@@ -192,13 +192,13 @@ export type categoriesWhereInput = {
   NOT?: Prisma.categoriesWhereInput | Prisma.categoriesWhereInput[]
   id?: Prisma.IntFilter<"categories"> | number
   name?: Prisma.StringFilter<"categories"> | string
-  stock?: Prisma.StockAccountListRelationFilter
+  stock?: Prisma.ItemsListRelationFilter
 }
 
 export type categoriesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  stock?: Prisma.stockAccountOrderByRelationAggregateInput
+  stock?: Prisma.itemsOrderByRelationAggregateInput
 }
 
 export type categoriesWhereUniqueInput = Prisma.AtLeast<{
@@ -207,7 +207,7 @@ export type categoriesWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.categoriesWhereInput[]
   NOT?: Prisma.categoriesWhereInput | Prisma.categoriesWhereInput[]
   name?: Prisma.StringFilter<"categories"> | string
-  stock?: Prisma.StockAccountListRelationFilter
+  stock?: Prisma.ItemsListRelationFilter
 }, "id">
 
 export type categoriesOrderByWithAggregationInput = {
@@ -230,24 +230,24 @@ export type categoriesScalarWhereWithAggregatesInput = {
 
 export type categoriesCreateInput = {
   name: string
-  stock?: Prisma.stockAccountCreateNestedManyWithoutCategoryInput
+  stock?: Prisma.itemsCreateNestedManyWithoutCategoryInput
 }
 
 export type categoriesUncheckedCreateInput = {
   id?: number
   name: string
-  stock?: Prisma.stockAccountUncheckedCreateNestedManyWithoutCategoryInput
+  stock?: Prisma.itemsUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type categoriesUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.stockAccountUpdateManyWithoutCategoryNestedInput
+  stock?: Prisma.itemsUpdateManyWithoutCategoryNestedInput
 }
 
 export type categoriesUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.stockAccountUncheckedUpdateManyWithoutCategoryNestedInput
+  stock?: Prisma.itemsUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type categoriesCreateManyInput = {
@@ -369,7 +369,7 @@ export type CategoriesCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
  * CategoriesCountOutputType without action
  */
 export type CategoriesCountOutputTypeCountStockArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.stockAccountWhereInput
+  where?: Prisma.itemsWhereInput
 }
 
 
@@ -406,7 +406,7 @@ export type categoriesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type $categoriesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "categories"
   objects: {
-    stock: Prisma.$stockAccountPayload<ExtArgs>[]
+    stock: Prisma.$itemsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -805,7 +805,7 @@ readonly fields: categoriesFieldRefs;
  */
 export interface Prisma__categoriesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  stock<T extends Prisma.categories$stockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.categories$stockArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$stockAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stock<T extends Prisma.categories$stockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.categories$stockArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1234,23 +1234,23 @@ export type categoriesDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
  */
 export type categories$stockArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the stockAccount
+   * Select specific fields to fetch from the items
    */
-  select?: Prisma.stockAccountSelect<ExtArgs> | null
+  select?: Prisma.itemsSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the stockAccount
+   * Omit specific fields from the items
    */
-  omit?: Prisma.stockAccountOmit<ExtArgs> | null
+  omit?: Prisma.itemsOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.stockAccountInclude<ExtArgs> | null
-  where?: Prisma.stockAccountWhereInput
-  orderBy?: Prisma.stockAccountOrderByWithRelationInput | Prisma.stockAccountOrderByWithRelationInput[]
-  cursor?: Prisma.stockAccountWhereUniqueInput
+  include?: Prisma.itemsInclude<ExtArgs> | null
+  where?: Prisma.itemsWhereInput
+  orderBy?: Prisma.itemsOrderByWithRelationInput | Prisma.itemsOrderByWithRelationInput[]
+  cursor?: Prisma.itemsWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.StockAccountScalarFieldEnum | Prisma.StockAccountScalarFieldEnum[]
+  distinct?: Prisma.ItemsScalarFieldEnum | Prisma.ItemsScalarFieldEnum[]
 }
 
 /**
