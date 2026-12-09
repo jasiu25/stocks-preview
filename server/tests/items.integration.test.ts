@@ -7,10 +7,14 @@ describe("Items endpoint", () => {
     const suffix = Date.now().toString();
 
     it("Inserts given item", async () => {
+        const { id } = await prisma.categories.create({
+            data: { name: `category-for-item-insertion-testing-${suffix}` }
+        });
+
         const item = {
             name: `test-item-${suffix}`,
             quantity: 6,
-            categoryId: 1
+            categoryId: id
         }
         const response = await request(app).post('/api/v1/items/').send(item).expect(201);
         const prismaResponse = await prisma.items.findUnique({where: { id: response.body.id }});
@@ -19,16 +23,20 @@ describe("Items endpoint", () => {
             id: response.body.id,
             name: `test-item-${suffix}`,
             quantity: 6,
-            categoryId: 1
+            categoryId: id
         })
     });
 
     it("Returns item and it's category", async () => {
+        const { id } = await prisma.categories.create({
+            data: { name: `category-for-item-returning-test-${suffix}` }
+        });
+
         const prismaResponse = await prisma.items.create({
             data: {
                 name: `test-item-to-read-${suffix}`,
                 quantity: 1,
-                categoryId: 1
+                categoryId: id
             }
         })
 
@@ -49,18 +57,23 @@ describe("Items endpoint", () => {
     });
 
     it('changes items name and quantity', async () => {
+        const response = await prisma.categories.create({
+            data: { name: `category-for-item-update-test-${suffix}` }
+        });
+        const categoryId = response.id;
+
         const { id } = await prisma.items.create({
             data: {
                 name: `test-item-${suffix}`,
                 quantity: 2,
-                categoryId: 1
+                categoryId
             }
         });
         const newItem = {
             id: id,
             name: `new-test-item-${suffix}`,
             quantity: 1,
-            categoryId: 1
+            categoryId
         };
         
         await request(app).patch(`/api/v1/items/`).send(newItem).expect(204);
@@ -74,11 +87,15 @@ describe("Items endpoint", () => {
     })
 
     it("Deletes item", async () => {
+        const { id } = await prisma.categories.create({
+            data: { name: `category-for-item-deletion-test-${suffix}` }
+        });
+
         const prismaResponse = await prisma.items.create({
             data: {
                 name: `test-item-to-delete-${suffix}`,
                 quantity: 10542,
-                categoryId: 1
+                categoryId: id
             }
         })
         await request(app).delete(`/api/v1/items/${prismaResponse.id}`).expect(204);
@@ -90,6 +107,7 @@ describe("Items endpoint", () => {
     afterAll(async () => {
         try {
             await prisma.items.deleteMany();
+            await prisma.categories.deleteMany();
         } catch (error) {
             return error;
         } finally {
