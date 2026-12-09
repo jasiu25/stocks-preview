@@ -6,7 +6,9 @@ const categoriesRouter = Express.Router();
 
 categoriesRouter.get('/', async (req, res, next) => {
     try {
-        const categories = await prisma.categories.findMany();
+        const categories = await prisma.categories.findMany({
+            orderBy: { id: "asc" },
+        });
         res.json(categories);
     } catch(error) {
         next(error);
