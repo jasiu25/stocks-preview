@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import type { Item } from "../../types/Item";
 import type { Category } from "../../types/Category";
 import Nav from "../components/Nav";
+import './ItemEdit.css'
 
 export default function ItemEdit() {
     const { id } = useParams();
@@ -73,17 +74,25 @@ export default function ItemEdit() {
     return(
         <>
             <Nav />
-            <form onSubmit={handleSubmit}>
-                <input type="text" value={itemName} onChange={(e) => setItemName(e.target.value)} />
-                <input type="number" value={itemQuantity} onChange={(e) => setItemQuantity(e.target.value)} />
-                <select name="category-name" id="category-name" value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
+            <form id="edit-item-form" onSubmit={handleSubmit}>
+                <div id="edit-item-form-header">
+                    <h3>Edit item</h3>
+                    <small id="item-id">Item #{item.id}</small>
+                </div>
+                <small>Update your item details</small>
+                <label htmlFor="item-name">Item name</label>
+                <input id="item-name" type="text" value={itemName} onChange={(e) => setItemName(e.target.value)} required />
+                <label htmlFor="item-quantity">Quantity</label>
+                <input id="item-quantity" type="number" value={itemQuantity} onChange={(e) => setItemQuantity(e.target.value)} required />
+                <label htmlFor="item-category">Category</label>
+                <select id="item-category" name="category-name" value={categoryId} onChange={(e) => setCategoryId(e.target.value)} required>
                     {categories.map((category, index) => {
                         return (
                             <option key={index} value={category.id}>{category.name}</option>
                         )
                     })}
                 </select>
-                <button type="submit">Update</button>
+                <button type="submit">Update item</button>
             </form>
         </>
     );

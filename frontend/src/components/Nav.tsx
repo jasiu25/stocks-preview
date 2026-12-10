@@ -7,8 +7,8 @@ export default function Nav() {
         <nav>
             <h1 onClick={() => navigate("/")}>Stock preview</h1>
             <span>
-                <button onClick={() => navigate("/")}>home</button>
-                <button onClick={() => navigate("/items/add")}>add</button>
+                <button onClick={() => navigate("/")}><span className="material-symbols-outlined">home</span></button>
+                <button onClick={() => navigate("/items/add")}><span className="material-symbols-outlined">add</span></button>
             </span>
         </nav>
     )

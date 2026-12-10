@@ -28,7 +28,7 @@ export default function StockPreview() {
     }
 
     return (
-        <>
+        <main>
             <table>
                 <thead>
                 <tr>
@@ -51,6 +51,6 @@ export default function StockPreview() {
                 })}
                 </tbody>
             </table>
-        </>
+        </main>
     )
 }

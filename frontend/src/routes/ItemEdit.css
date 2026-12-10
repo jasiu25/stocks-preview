@@ -1,3 +1,50 @@
-form {
-    margin-top: 65px;
+#edit-item-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: white;
+    width: fit-content;
+    padding: 36px;
+    border-radius: 24px;
+    margin: 0px auto;
+}
+
+#edit-item-form small {
+    color: rgb(50, 50, 50);
+}
+
+#edit-item-form input, #edit-item-form select, #edit-item-form button {
+    padding: 8px;
+    width: 300px;
+    background-color: white;
+    border: 1px solid rgb(50, 50, 50);
+    border-radius: 24px;
+}
+
+#edit-item-form button:hover {
+    background-color: black;
+}
+
+#edit-item-form input, #edit-item-form select {
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+#edit-item-form small {
+    margin: 16px 0;
+}
+
+#edit-item-form-header small {
+    background-color: gainsboro;
+    color: black;
+    padding: 4px;
+    border-radius: 24px;
+    margin: 0;
+}
+
+#edit-item-form-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }

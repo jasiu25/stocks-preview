@@ -4,8 +4,9 @@ nav {
     align-items: center;
     width: 100vw;
     background-color: gainsboro;
-    position: absolute;
+    position: fixed;
     top: 0;
+    left: 0;
 }
 
 nav button {

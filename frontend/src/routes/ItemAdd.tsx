@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Category } from "../../types/Category";
 import Nav from "../components/Nav";
 import { useNavigate } from "react-router";
+import './ItemAdd.css';
 
 export default function ItemAdd() {
     const [categories, setCategories] = useState<Category[] | null>(null);
@@ -45,10 +46,13 @@ export default function ItemAdd() {
     return (
         <>
             <Nav />
-            <form onSubmit={handleSubmit}>
-                <input type="text" placeholder="Item name" onChange={e => setItemName(e.target.value)} value={itemName} />
-                <input type="number" placeholder="Quantity" onChange={e => setQuantity(e.target.value)} value={quantity} />
-                <select name="category" id="category" onChange={e => setCategoryId(e.target.value)} value={categoryId}>
+            <form id="add-item-form" onSubmit={handleSubmit}>
+                <h3>Add item</h3>
+                <small>Add your item details</small>
+                <input type="text" placeholder="Item name" onChange={e => setItemName(e.target.value)} value={itemName} required/>
+                <input type="number" min="0" placeholder="Quantity" onChange={e => setQuantity(e.target.value)} value={quantity} required/>
+                <select name="category" id="category" onChange={e => setCategoryId(e.target.value)} value={categoryId} required>
+                    <option value="" disabled>Select category</option>
                     {categories.map((category, index) => {
                         return (
                             <option key={index} value={category.id}>{category.name}</option>

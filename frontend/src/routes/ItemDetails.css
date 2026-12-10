@@ -1,3 +1,72 @@
-div {
-    margin-top: 65px;
+#item-details-wrapper {
+    background-color: white;
+    max-width: fit-content;
+    padding: 48px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    border-radius: 24px;
+}
+
+#item-details-wrapper #buttons-wrapper {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+
+#item-details-wrapper #buttons-wrapper button {
+    font-size: 8px;
+}
+
+#item-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+#item-details-header small {
+    background-color: gainsboro;
+    padding: 4px;
+    border-radius: 24px;
+}
+
+#item-details-data {
+    display: grid;
+    grid-template-columns: repeat(2, 180px);
+    border-top: 1px solid rgb(190, 190, 190);
+    border-bottom: 1px solid rgb(190, 190, 190);
+}
+
+#item-details-data p, #item-details-data small {
+    color: rgb(100, 100, 100);
+    font-size: .9rem;
+}
+
+#item-details-data small {
+    font-size: .8rem;
+}
+
+#quantity #amount-indicator {
+    background-color: rgb(0, 195, 0);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+#quantity #quantity-value {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#item-details-data #quantity, #item-details-data #category {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
 }

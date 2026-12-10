@@ -1,4 +1,4 @@
-import StockPreview from './components/StockPreview';
+import StockPreview from './routes/StockPreview';
 import './App.css';
 import Nav from './components/Nav'
 

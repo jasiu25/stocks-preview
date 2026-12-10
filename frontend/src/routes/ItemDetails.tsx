@@ -30,32 +30,39 @@ export default function ItemDetails() {
 
 
     function handleEdit() {
-        navigate(`/items/edit/${id}`);
+        ;
     }
 
-    async function handleDelete() {
-        try {
-            const response = await fetch(`http://localhost:3000/api/v1/items/${id}`, {
-                method: "DELETE"
-            });
-            if (response.ok) {
-                navigate("/");
-            }
-        } catch (error) {
-            console.log(error)
-        }
-    }
+
 
     return (
         <>
             <Nav />
             {error ?? null}
-            <div>
-                <button onClick={handleEdit}>Edit</button>
-                <button onClick={handleDelete}>Delete</button>
-                <h2>{item.name}</h2>
-                <p>{item.category.name}</p>
-                <p>{item.quantity} in stock</p>
+            <div id="item-details-wrapper">
+                <div id="item-details-header">
+                    <h3>{item.name}</h3>
+                    <small>Item #{item.id}</small>
+                </div>
+                <div id="item-details-data">
+                    <div id="quantity">
+                        <p>Quantity</p>
+                        <div id="quantity-value">
+                            <h4>{item.quantity}</h4>
+                            {/* <div id="amount-indicator"></div> */}
+                        </div>
+                        <small>Units in stock</small>
+                    </div>
+                    <div id="category">
+                        <p>Category</p>
+                        <h4>{item.category.name}</h4>
+                        <small>Product category</small>
+                    </div>
+                </div>
+                <div id="buttons-wrapper">
+                    <button onClick={() => navigate(`/items/edit/${id}`)}><span className="material-symbols-outlined">edit</span></button>
+                    <button onClick={() => navigate(`/items/delete/${id}`)}><span className="material-symbols-outlined">delete</span></button>
+                </div>
             </div>
         </>
     )

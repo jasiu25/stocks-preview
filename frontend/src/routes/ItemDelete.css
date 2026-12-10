@@ -1,0 +1,29 @@
+#item-delete-card {
+    width: 400px;
+    padding: 24px;
+    background-color: white;
+    border-radius: 24px;
+    margin: 0px auto;
+}
+
+#item-delete-card small {
+    float: right;
+    background-color: gainsboro;
+    padding: 4px;
+    border-radius: 24px;
+}
+
+#item-delete-card #buttons-wrapper {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+}
+
+#item-delete-card #buttons-wrapper button:first-of-type {
+    background-color: rgb(255, 194, 194);
+    border: 1px solid rgb(140, 0, 0);
+}
+
+#item-delete-card #buttons-wrapper button:first-of-type:hover {
+    background-color: rgb(140, 0, 0);
+}
