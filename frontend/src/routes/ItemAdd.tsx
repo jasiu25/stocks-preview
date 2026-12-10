@@ -51,9 +51,13 @@ export default function ItemAdd() {
             <form id="add-item-form" onSubmit={handleSubmit}>
                 <h3>Add item</h3>
                 <small>Add your item details</small>
+                <label htmlFor="item-name">Name</label>
                 <input type="text" placeholder="Item name" onChange={e => setItemName(e.target.value)} value={itemName} required/>
+                <label htmlFor="item-quantity">Quantity</label>
                 <input type="number" min="0" placeholder="Quantity" onChange={e => setQuantity(e.target.value)} value={quantity} required/>
+                <label htmlFor="item-low-quantity-threshold">Low quantity threshold</label>
                 <input type="number" min="0" placeholder="Low quantity threshold" onChange={e => setLowQuantityThreshold(e.target.value)} value={lowQuantityThreshold} required/>
+                <label htmlFor="item-category">Category</label>
                 <select name="category" id="category" onChange={e => setCategoryId(e.target.value)} value={categoryId} required>
                     <option value="" disabled>Select category</option>
                     {categories.map((category, index) => {
