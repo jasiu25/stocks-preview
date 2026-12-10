@@ -8,6 +8,7 @@ export default function ItemAdd() {
     const [categories, setCategories] = useState<Category[] | null>(null);
     const [itemName, setItemName] = useState<string>("");
     const [quantity, setQuantity] = useState<string>("");
+    const [lowQuantityThreshold, setLowQuantityThreshold] = useState<string>("");
     const [categoryId, setCategoryId] = useState<string>("");
     const navigate = useNavigate();
 
@@ -37,6 +38,7 @@ export default function ItemAdd() {
             body: JSON.stringify({
                 name: itemName,
                 quantity: Number(quantity),
+                lowThreshold: Number(lowQuantityThreshold),
                 categoryId: Number(categoryId)
             })
         });
@@ -51,6 +53,7 @@ export default function ItemAdd() {
                 <small>Add your item details</small>
                 <input type="text" placeholder="Item name" onChange={e => setItemName(e.target.value)} value={itemName} required/>
                 <input type="number" min="0" placeholder="Quantity" onChange={e => setQuantity(e.target.value)} value={quantity} required/>
+                <input type="number" min="0" placeholder="Low quantity threshold" onChange={e => setLowQuantityThreshold(e.target.value)} value={lowQuantityThreshold} required/>
                 <select name="category" id="category" onChange={e => setCategoryId(e.target.value)} value={categoryId} required>
                     <option value="" disabled>Select category</option>
                     {categories.map((category, index) => {

@@ -14,6 +14,7 @@ describe("Items endpoint", () => {
         const item = {
             name: `test-item-${suffix}`,
             quantity: 6,
+            lowThreshold: 4,
             categoryId: id
         }
         const response = await request(app).post('/api/v1/items/').send(item).expect(201);
@@ -23,6 +24,7 @@ describe("Items endpoint", () => {
             id: response.body.id,
             name: `test-item-${suffix}`,
             quantity: 6,
+            lowThreshold: 4,
             categoryId: id
         })
     });
@@ -66,6 +68,7 @@ describe("Items endpoint", () => {
             data: {
                 name: `test-item-${suffix}`,
                 quantity: 2,
+                lowThreshold: 3,
                 categoryId
             }
         });
@@ -95,7 +98,8 @@ describe("Items endpoint", () => {
             data: {
                 name: `test-item-to-delete-${suffix}`,
                 quantity: 10542,
-                categoryId: id
+                lowThreshold: 4,
+                categoryId: id,
             }
         })
         await request(app).delete(`/api/v1/items/${prismaResponse.id}`).expect(204);

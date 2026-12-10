@@ -16,6 +16,7 @@ model items {
   id  Int @id @default(autoincrement())
   name  String
   quantity Int
+  lowThreshold Int @default(0)
   categoryId Int
   category categories? @relation(fields: [categoryId], references: [id])
 }

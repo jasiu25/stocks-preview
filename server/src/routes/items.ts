@@ -34,9 +34,9 @@ itemsRouter.get('/:id', async (req, res, next) => {
 
 itemsRouter.post('/', async (req, res, next) => {
     try {
-        const { name, quantity, categoryId } = req.body;
+        const { name, quantity, lowThreshold, categoryId } = req.body;
         const response = await prisma.items.create({
-            data: { name, quantity, categoryId },
+            data: { name, quantity, lowThreshold, categoryId },
             select: { id: true },
         });
         res.status(201).json(response);
@@ -59,10 +59,10 @@ itemsRouter.delete(`/:id`, async (req, res, next) => {
 
 itemsRouter.patch('/', async (req, res, next) => {
     try {
-        const { id, name, quantity, categoryId } = req.body;
+        const { id, name, quantity, lowThreshold, categoryId } = req.body;
         await prisma.items.update({
             where: { id: parseInt(id) },
-            data: { name, quantity, categoryId },
+            data: { name, quantity, lowThreshold, categoryId },
         });
         res.sendStatus(204);
     } catch (error) {

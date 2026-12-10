@@ -29,12 +29,14 @@ export type AggregateItems = {
 export type ItemsAvgAggregateOutputType = {
   id: number | null
   quantity: number | null
+  lowThreshold: number | null
   categoryId: number | null
 }
 
 export type ItemsSumAggregateOutputType = {
   id: number | null
   quantity: number | null
+  lowThreshold: number | null
   categoryId: number | null
 }
 
@@ -42,6 +44,7 @@ export type ItemsMinAggregateOutputType = {
   id: number | null
   name: string | null
   quantity: number | null
+  lowThreshold: number | null
   categoryId: number | null
 }
 
@@ -49,6 +52,7 @@ export type ItemsMaxAggregateOutputType = {
   id: number | null
   name: string | null
   quantity: number | null
+  lowThreshold: number | null
   categoryId: number | null
 }
 
@@ -56,6 +60,7 @@ export type ItemsCountAggregateOutputType = {
   id: number
   name: number
   quantity: number
+  lowThreshold: number
   categoryId: number
   _all: number
 }
@@ -64,12 +69,14 @@ export type ItemsCountAggregateOutputType = {
 export type ItemsAvgAggregateInputType = {
   id?: true
   quantity?: true
+  lowThreshold?: true
   categoryId?: true
 }
 
 export type ItemsSumAggregateInputType = {
   id?: true
   quantity?: true
+  lowThreshold?: true
   categoryId?: true
 }
 
@@ -77,6 +84,7 @@ export type ItemsMinAggregateInputType = {
   id?: true
   name?: true
   quantity?: true
+  lowThreshold?: true
   categoryId?: true
 }
 
@@ -84,6 +92,7 @@ export type ItemsMaxAggregateInputType = {
   id?: true
   name?: true
   quantity?: true
+  lowThreshold?: true
   categoryId?: true
 }
 
@@ -91,6 +100,7 @@ export type ItemsCountAggregateInputType = {
   id?: true
   name?: true
   quantity?: true
+  lowThreshold?: true
   categoryId?: true
   _all?: true
 }
@@ -185,6 +195,7 @@ export type ItemsGroupByOutputType = {
   id: number
   name: string
   quantity: number
+  lowThreshold: number
   categoryId: number
   _count: ItemsCountAggregateOutputType | null
   _avg: ItemsAvgAggregateOutputType | null
@@ -215,6 +226,7 @@ export type itemsWhereInput = {
   id?: Prisma.IntFilter<"items"> | number
   name?: Prisma.StringFilter<"items"> | string
   quantity?: Prisma.IntFilter<"items"> | number
+  lowThreshold?: Prisma.IntFilter<"items"> | number
   categoryId?: Prisma.IntFilter<"items"> | number
   category?: Prisma.XOR<Prisma.CategoriesNullableScalarRelationFilter, Prisma.categoriesWhereInput> | null
 }
@@ -223,6 +235,7 @@ export type itemsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  lowThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   category?: Prisma.categoriesOrderByWithRelationInput
 }
@@ -234,6 +247,7 @@ export type itemsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.itemsWhereInput | Prisma.itemsWhereInput[]
   name?: Prisma.StringFilter<"items"> | string
   quantity?: Prisma.IntFilter<"items"> | number
+  lowThreshold?: Prisma.IntFilter<"items"> | number
   categoryId?: Prisma.IntFilter<"items"> | number
   category?: Prisma.XOR<Prisma.CategoriesNullableScalarRelationFilter, Prisma.categoriesWhereInput> | null
 }, "id">
@@ -242,6 +256,7 @@ export type itemsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  lowThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   _count?: Prisma.itemsCountOrderByAggregateInput
   _avg?: Prisma.itemsAvgOrderByAggregateInput
@@ -257,12 +272,14 @@ export type itemsScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"items"> | number
   name?: Prisma.StringWithAggregatesFilter<"items"> | string
   quantity?: Prisma.IntWithAggregatesFilter<"items"> | number
+  lowThreshold?: Prisma.IntWithAggregatesFilter<"items"> | number
   categoryId?: Prisma.IntWithAggregatesFilter<"items"> | number
 }
 
 export type itemsCreateInput = {
   name: string
   quantity: number
+  lowThreshold?: number
   category?: Prisma.categoriesCreateNestedOneWithoutStockInput
 }
 
@@ -270,12 +287,14 @@ export type itemsUncheckedCreateInput = {
   id?: number
   name: string
   quantity: number
+  lowThreshold?: number
   categoryId: number
 }
 
 export type itemsUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.categoriesUpdateOneWithoutStockNestedInput
 }
 
@@ -283,6 +302,7 @@ export type itemsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -290,18 +310,21 @@ export type itemsCreateManyInput = {
   id?: number
   name: string
   quantity: number
+  lowThreshold?: number
   categoryId: number
 }
 
 export type itemsUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowThreshold?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -309,12 +332,14 @@ export type itemsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  lowThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
 
 export type itemsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  lowThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
 
@@ -322,6 +347,7 @@ export type itemsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  lowThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
 
@@ -329,12 +355,14 @@ export type itemsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  lowThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
 
 export type itemsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  lowThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
 
@@ -405,12 +433,14 @@ export type itemsUncheckedUpdateManyWithoutCategoryNestedInput = {
 export type itemsCreateWithoutCategoryInput = {
   name: string
   quantity: number
+  lowThreshold?: number
 }
 
 export type itemsUncheckedCreateWithoutCategoryInput = {
   id?: number
   name: string
   quantity: number
+  lowThreshold?: number
 }
 
 export type itemsCreateOrConnectWithoutCategoryInput = {
@@ -446,6 +476,7 @@ export type itemsScalarWhereInput = {
   id?: Prisma.IntFilter<"items"> | number
   name?: Prisma.StringFilter<"items"> | string
   quantity?: Prisma.IntFilter<"items"> | number
+  lowThreshold?: Prisma.IntFilter<"items"> | number
   categoryId?: Prisma.IntFilter<"items"> | number
 }
 
@@ -453,23 +484,27 @@ export type itemsCreateManyCategoryInput = {
   id?: number
   name: string
   quantity: number
+  lowThreshold?: number
 }
 
 export type itemsUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowThreshold?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemsUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowThreshold?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemsUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowThreshold?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -478,6 +513,7 @@ export type itemsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   name?: boolean
   quantity?: boolean
+  lowThreshold?: boolean
   categoryId?: boolean
   category?: boolean | Prisma.items$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["items"]>
@@ -486,6 +522,7 @@ export type itemsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   name?: boolean
   quantity?: boolean
+  lowThreshold?: boolean
   categoryId?: boolean
   category?: boolean | Prisma.items$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["items"]>
@@ -494,6 +531,7 @@ export type itemsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   name?: boolean
   quantity?: boolean
+  lowThreshold?: boolean
   categoryId?: boolean
   category?: boolean | Prisma.items$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["items"]>
@@ -502,10 +540,11 @@ export type itemsSelectScalar = {
   id?: boolean
   name?: boolean
   quantity?: boolean
+  lowThreshold?: boolean
   categoryId?: boolean
 }
 
-export type itemsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "quantity" | "categoryId", ExtArgs["result"]["items"]>
+export type itemsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "quantity" | "lowThreshold" | "categoryId", ExtArgs["result"]["items"]>
 export type itemsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.items$categoryArgs<ExtArgs>
 }
@@ -525,6 +564,7 @@ export type $itemsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: number
     name: string
     quantity: number
+    lowThreshold: number
     categoryId: number
   }, ExtArgs["result"]["items"]>
   composites: {}
@@ -953,6 +993,7 @@ export interface itemsFieldRefs {
   readonly id: Prisma.FieldRef<"items", 'Int'>
   readonly name: Prisma.FieldRef<"items", 'String'>
   readonly quantity: Prisma.FieldRef<"items", 'Int'>
+  readonly lowThreshold: Prisma.FieldRef<"items", 'Int'>
   readonly categoryId: Prisma.FieldRef<"items", 'Int'>
 }
     
