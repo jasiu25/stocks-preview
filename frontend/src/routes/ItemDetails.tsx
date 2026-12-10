@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router"
 import type { Item } from "../../types/Item"
 import './ItemDetails.css'
 import Nav from "../components/Nav";
+import ItemStatus from "../components/ItemStatus";
 
 export default function ItemDetails() {
     const { id } = useParams();
@@ -28,13 +29,6 @@ export default function ItemDetails() {
 
     if (item === null) return error ? <p>{error}</p> : <p>Loading...</p>
 
-
-    function handleEdit() {
-        ;
-    }
-
-
-
     return (
         <>
             <Nav />
@@ -49,7 +43,7 @@ export default function ItemDetails() {
                         <p>Quantity</p>
                         <div id="quantity-value">
                             <h4>{item.quantity}</h4>
-                            {/* <div id="amount-indicator"></div> */}
+                            <ItemStatus item={item} />
                         </div>
                         <small>Units in stock</small>
                     </div>
