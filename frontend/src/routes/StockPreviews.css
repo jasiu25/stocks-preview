@@ -1,0 +1,36 @@
+td, th {
+    padding: 10px;
+    text-align: center;
+}
+
+tr {
+    border-bottom: 1px solid black;
+}
+
+tr:last-of-type {
+    border: none;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+tbody tr {
+    cursor: pointer;
+}
+
+tr:nth-child(even) {
+    background-color: rgb(231, 231, 231);
+}
+
+tbody tr:hover {
+    background-color: aliceblue;
+}
+
+main {
+    background-color: white;
+    padding: 24px;
+    margin: 36px;
+    border-radius: 24px;
+}

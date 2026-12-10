@@ -21,6 +21,17 @@ services:
       - "3000:3000"
     volumes:
       - ./server:/app
+    
+  frontend:
+    depends_on:
+      - server
+    build: 
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
 
 volumes:
   db_data:
