@@ -30,3 +30,17 @@ button:hover {
     background-color: black;
     color: white;
 }
+
+#amount-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.green {
+    background-color: rgb(0, 195, 0);
+}
+
+.red {
+    background-color: rgb(255, 0, 0);
+}

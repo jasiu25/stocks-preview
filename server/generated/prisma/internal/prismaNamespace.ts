@@ -609,6 +609,7 @@ export const ItemsScalarFieldEnum = {
   id: 'id',
   name: 'name',
   quantity: 'quantity',
+  lowThreshold: 'lowThreshold',
   categoryId: 'categoryId'
 } as const
 

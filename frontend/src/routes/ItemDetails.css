@@ -51,13 +51,6 @@
     font-size: .8rem;
 }
 
-#quantity #amount-indicator {
-    background-color: rgb(0, 195, 0);
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
 #quantity #quantity-value {
     display: flex;
     align-items: center;
@@ -70,3 +63,4 @@
     gap: 16px;
     padding: 16px;
 }
+

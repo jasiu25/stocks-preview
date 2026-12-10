@@ -11,6 +11,7 @@ export default function ItemEdit() {
     const [itemName, setItemName] = useState<string | null>(null);
     const [categoryId, setCategoryId] = useState<string | null>(null);
     const [itemQuantity, setItemQuantity] = useState<string | null>(null);
+    const [itemLowThreshold, setItemLowThreshold] = useState<string | null>(null);
     const [categories, setCategories] = useState<Category[] | null>(null);
     const navigate = useNavigate();
     
@@ -25,6 +26,7 @@ export default function ItemEdit() {
                     setItemName(result.name);
                     setCategoryId(result.category.id);
                     setItemQuantity(result.quantity);
+                    setItemLowThreshold(result.lowThreshold);
                 }
             } catch (error) {
                 console.log(error);
@@ -49,7 +51,7 @@ export default function ItemEdit() {
         getCategories()
     }, [])
 
-    if (item === null || itemName === null || categoryId === null || itemQuantity === null || categories === null) return <p>Loading...</p>
+    if (item === null || itemName === null || categoryId === null || itemQuantity === null || categories === null || itemLowThreshold === null) return <p>Loading...</p>
 
     async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -61,6 +63,7 @@ export default function ItemEdit() {
                     id,
                     name: itemName,
                     quantity: Number(itemQuantity),
+                    lowThreshold: Number(itemLowThreshold),
                     categoryId: Number(categoryId),
                 }),
             })
@@ -84,6 +87,8 @@ export default function ItemEdit() {
                 <input id="item-name" type="text" value={itemName} onChange={(e) => setItemName(e.target.value)} required />
                 <label htmlFor="item-quantity">Quantity</label>
                 <input id="item-quantity" type="number" value={itemQuantity} onChange={(e) => setItemQuantity(e.target.value)} required />
+                <label htmlFor="item-low-quantity-threshold">Low quantity threshold</label>
+                <input id="item-low-quantity-threshold" type="number" value={itemLowThreshold} onChange={(e) => setItemLowThreshold(e.target.value)} required />
                 <label htmlFor="item-category">Category</label>
                 <select id="item-category" name="category-name" value={categoryId} onChange={(e) => setCategoryId(e.target.value)} required>
                     {categories.map((category, index) => {
