@@ -26,7 +26,7 @@ export default function ItemDetails() {
             }
         }
         getItem()
-    }, [])
+    }, [id])
 
     if (item === null) return error ? <p>{error}</p> : <p>Loading...</p>
 
