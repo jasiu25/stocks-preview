@@ -40,10 +40,9 @@ describe('Categories endpoint', () => {
         });
 
         const newCategory = {
-            id: category.id,
             name: `new-name-for-test-category-${suffix}`
         }
-        await request(app).patch(`/api/v1/categories/`).send(newCategory).expect(204);
+        await request(app).patch(`/api/v1/categories/${category.id}`).send(newCategory).expect(204);
         
         const response = await prisma.categories.findUnique({
             where: { id: category.id }

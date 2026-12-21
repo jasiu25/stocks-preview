@@ -73,17 +73,16 @@ describe("Items endpoint", () => {
             }
         });
         const newItem = {
-            id: id,
             name: `new-test-item-${suffix}`,
             quantity: 1,
             categoryId
         };
         
-        await request(app).patch(`/api/v1/items/`).send(newItem).expect(204);
-        const prismaResponse = await prisma.items.findUnique({ where: { id: newItem.id } });
+        await request(app).patch(`/api/v1/items/${id}`).send(newItem).expect(204);
+        const prismaResponse = await prisma.items.findUnique({ where: { id } });
 
         expect(prismaResponse).toMatchObject({
-            id: newItem.id,
+            id,
             name: newItem.name,
             quantity: newItem.quantity
         });

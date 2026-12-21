@@ -4,6 +4,7 @@ import type { Item } from "../../types/Item";
 import type { Category } from "../../types/Category";
 import Nav from "../components/Nav";
 import './ItemEdit.css'
+import { apiUrl } from "../utilities/importEnv";
 
 export default function ItemEdit() {
     const { id } = useParams();
@@ -56,7 +57,7 @@ export default function ItemEdit() {
     async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         try {
-            const response = await fetch("http://localhost:3000/api/v1/items", {
+            const response = await fetch(`${apiUrl}/items`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({

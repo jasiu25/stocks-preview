@@ -4,6 +4,7 @@ import type { Item } from "../../types/Item"
 import './ItemDetails.css'
 import Nav from "../components/Nav";
 import ItemStatus from "../components/ItemStatus";
+import { apiUrl } from "../utilities/importEnv";
 
 export default function ItemDetails() {
     const { id } = useParams();
@@ -14,7 +15,7 @@ export default function ItemDetails() {
     useEffect(() => {
         async function getItem() {
             try {
-                const response = await fetch(`http://localhost:3000/api/v1/items/${id}`);
+                const response = await fetch(`${apiUrl}/items/${id}`);
                 const result = await response.json();
                 if (result.error === "Item not found") {
                     setError(result.error);
@@ -25,7 +26,7 @@ export default function ItemDetails() {
             }
         }
         getItem()
-    }, [])
+    }, [id])
 
     if (item === null) return error ? <p>{error}</p> : <p>Loading...</p>
 

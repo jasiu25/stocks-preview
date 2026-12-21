@@ -3,6 +3,7 @@ import type { Category } from "../../types/Category";
 import Nav from "../components/Nav";
 import { useNavigate } from "react-router";
 import './ItemAdd.css';
+import { apiUrl } from "../utilities/importEnv";
 
 export default function ItemAdd() {
     const [categories, setCategories] = useState<Category[] | null>(null);
@@ -15,7 +16,7 @@ export default function ItemAdd() {
     useEffect(() => {
         async function getCategories() {
             try {
-                const response = await fetch("http://localhost:3000/api/v1/categories");
+                const response = await fetch(`${apiUrl}/categories`);
                 if (response.ok) {
                     const result = await response.json();
                     setCategories(result);
@@ -32,7 +33,7 @@ export default function ItemAdd() {
     async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        const response = await fetch("http://localhost:3000/api/v1/items", {
+        const response = await fetch(`${apiUrl}/items`, {
             headers: { "Content-Type": "application/json" },
             method: "POST",
             body: JSON.stringify({

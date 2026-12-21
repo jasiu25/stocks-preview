@@ -1,6 +1,9 @@
 import Express from "express";
 import { prisma } from "../prisma.js";
 import { HttpError } from "../errors/HttpError.js";
+import { validateBody } from "../middlewares/validate.js";
+import { createCategorySchema, updateCategorySchema } from "../schemas/categories.js";
+import { idParamSchema } from '../schemas/common.js'
 
 const categoriesRouter = Express.Router();
 
@@ -30,7 +33,7 @@ categoriesRouter.get('/:id', async (req, res, next) => {
     }
 })
 
-categoriesRouter.post('/', async (req, res, next) => {
+categoriesRouter.post('/', validateBody(createCategorySchema), async (req, res, next) => {
     try {
         const { name } = req.body;
         const response = await prisma.categories.create({
@@ -56,11 +59,12 @@ categoriesRouter.delete('/:id', async (req, res, next) => {
     }
 })
 
-categoriesRouter.patch('/', async (req, res, next) => {
+categoriesRouter.patch('/:id', validateBody(updateCategorySchema), async (req, res, next) => {
     try {
-        const { id, name } = req.body;
+        const id = idParamSchema.parse(req.params.id);
+        const { name } = req.body;
         await prisma.categories.update({
-            where: { id: parseInt(id) },
+            where: { id },
             data: { name },
         });
         res.sendStatus(204);

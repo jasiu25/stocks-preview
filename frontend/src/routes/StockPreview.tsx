@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import type { Item } from "../../types/Item";
 import './StockPreviews.css'
 import ItemStatus from "../components/ItemStatus";
+import { apiUrl } from "../utilities/importEnv";
 
 export default function StockPreview() {
     const [items, setItems] = useState<Item[] | null>(null);
@@ -10,14 +11,14 @@ export default function StockPreview() {
 
     useEffect(() => {
         async function getItems() {
-        try {
-            const response = await fetch("http://localhost:3000/api/v1/items");
-            const result = await response.json();
+            try {
+                const response = await fetch(`${apiUrl}/items`);
+                const result = await response.json();
 
-            setItems(result);
-        } catch (error) {
-            console.log(error);
-        }
+                setItems(result);
+            } catch (error) {
+                console.log(error);
+            }
         }
         getItems()
     }, [])
@@ -41,9 +42,9 @@ export default function StockPreview() {
                 </tr>
                 </thead>
                 <tbody>
-                {items.map((item, index) => {
+                {items.map((item) => {
                     return (
-                        <tr key={index} onClick={() => handleClick(item.id)} >
+                        <tr key={item.id} onClick={() => handleClick(item.id)} >
                             <td>{item.id}</td>
                             <td>
                                 {item.name}

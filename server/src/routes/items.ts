@@ -1,6 +1,9 @@
 import Express from "express";
 import { prisma } from "../prisma.js";
 import { HttpError } from "../errors/HttpError.js";
+import { validateBody } from "../middlewares/validate.js";
+import { createItemSchema, updateItemSchema } from "../schemas/items.js";
+import { idParamSchema } from "../schemas/common.js";
 
 const itemsRouter = Express.Router();
 
@@ -18,9 +21,9 @@ itemsRouter.get('/', async (req, res, next) => {
 
 itemsRouter.get('/:id', async (req, res, next) => {
     try {
-        const { id } = req.params;
+        const id = idParamSchema.parse(req.params.id);
         const item = await prisma.items.findUnique({
-            where: { id: parseInt(id) },
+            where: { id },
             include: { category: true }
         })
 
@@ -32,7 +35,7 @@ itemsRouter.get('/:id', async (req, res, next) => {
     }
 })
 
-itemsRouter.post('/', async (req, res, next) => {
+itemsRouter.post('/', validateBody(createItemSchema), async (req, res, next) => {
     try {
         const { name, quantity, lowThreshold, categoryId } = req.body;
         const response = await prisma.items.create({
@@ -47,9 +50,9 @@ itemsRouter.post('/', async (req, res, next) => {
 
 itemsRouter.delete(`/:id`, async (req, res, next) => {
     try {
-        const { id } = req.params;
+        const id = idParamSchema.parse(req.params.id);
         await prisma.items.delete({
-            where: { id: parseInt(id) },
+            where: { id },
         });
         res.sendStatus(204);
     } catch (error) {
@@ -57,11 +60,12 @@ itemsRouter.delete(`/:id`, async (req, res, next) => {
     }
 })
 
-itemsRouter.patch('/', async (req, res, next) => {
+itemsRouter.patch('/:id', validateBody(updateItemSchema), async (req, res, next) => {
     try {
-        const { id, name, quantity, lowThreshold, categoryId } = req.body;
+        const id = idParamSchema.parse(req.params.id);
+        const { name, quantity, lowThreshold, categoryId } = req.body;
         await prisma.items.update({
-            where: { id: parseInt(id) },
+            where: { id },
             data: { name, quantity, lowThreshold, categoryId },
         });
         res.sendStatus(204);
