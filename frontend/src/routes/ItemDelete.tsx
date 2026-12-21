@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import type { Item } from "../../types/Item";
 import Nav from "../components/Nav";
 import './ItemDelete.css'
+import { apiUrl } from "../utilities/importEnv";
 
 export default function ItemDelete() {
     const { id } = useParams();
@@ -13,9 +14,9 @@ export default function ItemDelete() {
     useEffect(() => {
         async function getItem() {
             try {
-                const response = await fetch(`http://localhost:3000/api/v1/items/${id}`);
+                const response = await fetch(`${apiUrl}/items/${id}`);
                 const result = await response.json();
-                if (result.error === "Item not found") {
+                if (response.status === 404) {
                     setError(result.error);
                 }
                 if (response.ok) setItem(result);
@@ -24,13 +25,13 @@ export default function ItemDelete() {
             }
         }
         getItem()
-    }, [])
+    }, [id])
 
     if (item === null) return error ? <p>{error}</p> : <p>Loading...</p>
 
     async function handleDelete() {
         try {
-            const response = await fetch(`http://localhost:3000/api/v1/items/${id}`, {
+            const response = await fetch(`${apiUrl}/items/${id}`, {
                 method: "DELETE"
             });
             if (response.ok) {

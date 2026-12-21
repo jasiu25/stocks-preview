@@ -21,7 +21,7 @@ export default function ItemStatus(props: ItemProps) {
 
     return (
         <>
-            <div id="amount-indicator" ref={amountIndicator}></div>
+            <div className="amount-indicator" ref={amountIndicator}></div>
         </>
     )
 }

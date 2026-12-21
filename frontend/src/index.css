@@ -31,7 +31,7 @@ button:hover {
     color: white;
 }
 
-#amount-indicator {
+.amount-indicator {
     width: 10px;
     height: 10px;
     border-radius: 50%;
