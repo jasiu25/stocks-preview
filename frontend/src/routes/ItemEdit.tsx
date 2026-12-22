@@ -39,7 +39,7 @@ export default function ItemEdit() {
     useEffect(() => {
         async function getCategories() {
             try {
-                const response = await fetch(`${apiUrl}/api/v1/categories`);
+                const response = await fetch(`${apiUrl}/categories`);
                 
                 if (response.ok) {
                     const result = await response.json();
