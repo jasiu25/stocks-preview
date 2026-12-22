@@ -8,7 +8,7 @@
   "main": "index.ts",
   "scripts": {
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --detectOpenHandles",
-    "dev": "nodemon --exec \"node --import tsx\" ./src/index.ts",
+    "dev": "prisma generate --config prisma7.config.ts && prisma migrate deploy --config prisma7.config.ts && nodemon --exec \"node --import tsx\" ./src/index.ts",
     "lint": "eslint ."
   },
   "dependencies": {
