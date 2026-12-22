@@ -5,4 +5,5 @@ RUN npm ci
 COPY . .
 RUN npx prisma generate --config prisma7.config.ts
 ENV NODE_ENV=production
-CMD ["sh", "-c", "npx prisma migrate deploy --config prisma7.config.ts && node --import tsx src/index.ts"]
+# CMD ["sh", "-c", "npx prisma migrate deploy --config prisma7.config.ts && node --import tsx src/index.ts"]
+CMD ["node", "--import", "tsx", "src/index.ts"]
