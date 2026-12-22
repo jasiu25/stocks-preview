@@ -27,6 +27,6 @@ export const errorHandler = (error: Error, _req: Request, res: Response, next: N
     }
 
     // Unknown error will be logged
-    console.log(error);
-    res.sendStatus(500).json({ error: "Internal server error" });
+    console.dir(error, { depth: 8 });
+    res.status(500).json({ error: "Internal server error" });
 }
