@@ -57,11 +57,10 @@ export default function ItemEdit() {
     async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         try {
-            const response = await fetch(`${apiUrl}/items`, {
+            const response = await fetch(`${apiUrl}/items/${id}`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    id,
                     name: itemName,
                     quantity: Number(itemQuantity),
                     lowThreshold: Number(itemLowThreshold),
