@@ -45,3 +45,6 @@ This setup runs the app in development mode. The app has no authentication, so d
 
 ## Running the tests
  Create `server/.env.test` (change the db that you use, everything else can stay the same), start the database, run `npm test` in `server` directory
+
+## AI usage
+I've used Claude to help me solve some issues (mostly with deploy ;-;).
