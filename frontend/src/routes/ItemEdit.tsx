@@ -19,7 +19,7 @@ export default function ItemEdit() {
     useEffect(() => {
         async function getItem() {
             try {
-                const response = await fetch(`http://localhost:3000/api/v1/items/${id}`);
+                const response = await fetch(`${apiUrl}/items/${id}`);
                 
                 if (response.ok) {
                     const result = await response.json();
@@ -39,7 +39,7 @@ export default function ItemEdit() {
     useEffect(() => {
         async function getCategories() {
             try {
-                const response = await fetch('http://localhost:3000/api/v1/categories');
+                const response = await fetch(`${apiUrl}/api/v1/categories`);
                 
                 if (response.ok) {
                     const result = await response.json();
